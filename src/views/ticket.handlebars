@@ -1,0 +1,28 @@
+<div class="container">
+    <div style="text-align: center; padding: 2rem;">
+        <h1 style="color: #28a745;">🎉 ¡Compra Exitosa!</h1>
+        
+        <div style="background: white; border: 2px solid #333; padding: 2rem; border-radius: 8px; margin: 2rem 0;">
+            <h2>Ticket #{{ticket.code}}</h2>
+            <p><strong>Fecha:</strong> {{formatDate ticket.purchase_datetime}}</p>
+            <p><strong>Total:</strong> ${{ticket.amount}}</p>
+            <p><strong>Comprador:</strong> {{user.first_name}} {{user.last_name}}</p>
+        </div>
+
+        {{#if productsWithoutStock.length}}
+        <div style="background: #fff3cd; padding: 1rem; margin: 1rem 0; border-radius: 4px;">
+            <h4>⚠️ Algunos productos no tenían stock:</h4>
+            <ul>
+                {{#each productsWithoutStock}}
+                <li>{{this.product.name}} (Cantidad: {{this.quantity}})</li>
+                {{/each}}
+            </ul>
+        </div>
+        {{/if}}
+
+        <div style="margin-top: 2rem;">
+            <a href="/products" class="btn-primary">Seguir Comprando</a>
+            <a href="/profile" class="btn-secondary">Ver Mi Perfil</a>
+        </div>
+    </div>
+</div>
